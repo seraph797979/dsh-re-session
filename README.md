@@ -1,4 +1,4 @@
-# dsh-re-session（重铸 Session）
+<img width="1668" height="1372" alt="image" src="https://github.com/user-attachments/assets/1d01e1aa-cc50-4f7d-8171-bcbc1ece5855" /># dsh-re-session（重铸 Session）
 
 > DeepSeek Harness 插件：把越跑越长的会话重新铸造成小体量继续工作。
 
@@ -16,11 +16,12 @@
 
 另有 Agent 侧能力：大工具输出外置（`tools/post-execute` + 指针）、压缩后状态块注入、Code Mode（`re_session_execute`）、归档检索工具（`re_session_archive`）、Protect 工具防火墙、旧图片折叠。
 
-所有失败都显式报错，不会静默降级、不会假装成功。
+参考了engram 和 comtext-mode等优秀项目。加载和关闭请开dsh会话让它操作，否则需要自行更改插件加载配置，这是因为这个插件需要拦截一些会话前的token发送，所以插件无法自己通过按钮卸载。
+
 
 ## 页面导览 / Page Guide
 
-面板共 7 个页签，下面每页用中英文各介绍一次。 / The panel has seven tabs; each tab is described once in Chinese and once in English.
+面板共 7 个页签。
 
 | 页签 / Tab | 中文 | English |
 | --- | --- | --- |
@@ -51,6 +52,8 @@
 2. 可调参数：只取最近 N 轮用户消息、决策条目上限、文件条目上限、是否附带 engram 库条目、是否只取本会话的 engram 条目。
 3. 生成后写入 `$DSH_HOME/handoffs/`，并在面板内渲染预览；可「复制全文」。
 4. 抽取完全由机械规则完成（事件/用户消息/工具调用/文件/报错/决策/待办/库条目计数），结果是确定的，不含原始对话全文。
+   <img width="1668" height="1372" alt="image" src="https://github.com/user-attachments/assets/45adeba5-2094-4bc2-acac-5c1641e9c6ce" />
+
 
 ### 设置
 
@@ -58,18 +61,22 @@
 - 超限时阻断该轮并提供两条出路：压缩该会话历史，或用 handoff 开新会话。**本插件不修改出站报文**，不会偷偷裁剪你的提示词。
 - **待处理阻断**：在面板里清除或直接触发压缩（需要该会话当前没有正在运行的任务）。
 - **自动归档参数**：见下方「配置」。
+<img width="1674" height="1369" alt="image" src="https://github.com/user-attachments/assets/6eac0a32-6d24-45da-805a-e32330402c2f" />
 
 ### 记忆库
 
 分页浏览 engram 条目，支持搜索、修改内容/类型/权重、删除、手动新增。读取的是 `$DSH_HOME/engram/*.db`（SQLite）。
+<img width="1671" height="1368" alt="image" src="https://github.com/user-attachments/assets/2e66a8e7-a988-454b-abcf-7695a6b558ea" />
 
 ### 建议
 
 展示「建议加入 `AGENTS.md` 的工作实践」，可一键复制。**只展示，绝不改写你的 `AGENTS.md`**；是否采用、放在全局还是项目级，由你决定。
+<img width="1665" height="1376" alt="image" src="https://github.com/user-attachments/assets/5f7c5073-a790-46fc-9249-2ecb291d8657" />
 
 ### 规则注入
 
 维护一组规则文本，**勾选即注入系统提示词**，勾选/取消立即生效，文本改动点「保存规则」生效；支持新增、删除、刷新；内置 4 条默认规则。规则与开关保存在 `$DSH_HOME/re-session-controls.json`。
+<img width="1666" height="1374" alt="image" src="https://github.com/user-attachments/assets/b0cba8a2-8ab8-4fb9-8137-9d5a00c44f4a" />
 
 ### 归档（前门拦截）与状态块
 
@@ -78,6 +85,7 @@
 - Agent 工具 `re_session_archive`：`search` / `get` / `list` / `stats`，取回按字符分页（单次 ≤16 KiB）。
 - 归档/压缩完成后，下一步自动注入 ≤2 KiB 状态块（来自会话事件的决策/文件/报错/待办 + 归档指针），避免模型不知道有东西可查。
 - 归档写入失败保留原输出并记录错误，面板「归档」页签显示错误；不修改 engram 库。
+<img width="1671" height="1373" alt="image" src="https://github.com/user-attachments/assets/64151da0-26ce-48d9-9cad-b52e35ebf156" />
 
 ### Code Mode（`re_session_execute`）
 
@@ -106,6 +114,7 @@ Agent 可让插件在本机执行短脚本（shell / powershell / javascript / t
 - 每轮工具调用数上限（默认 60）与单轮时长上限（默认 15 分钟）。
 
 命中时硬性拒绝该次工具调用/停止当前活动，并在会话里给出原因，等待用户继续。
+<img width="1671" height="1377" alt="image" src="https://github.com/user-attachments/assets/83b0beca-7bf8-4be7-a817-21723bad70dd" />
 
 ### 每轮步数保护（stepGuard）
 
