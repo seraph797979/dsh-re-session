@@ -1,0 +1,59 @@
+{
+  "name": "dsh-re-session",
+  "version": "1.1.0",
+  "description": "Re-session: reforge long DSH sessions — extract compact handoffs, archive old rounds into engram, guard outbound token usage, and browse the engram store from a sidebar panel.",
+  "type": "module",
+  "license": "Elastic-2.0",
+  "author": "lotha",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seraph797979/dsh-re-session.git"
+  },
+  "homepage": "https://github.com/seraph797979/dsh-re-session#readme",
+  "bugs": {
+    "url": "https://github.com/seraph797979/dsh-re-session/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./typert": "./typert.host.js",
+    "./remote": "./typert.remote-client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "typert.host.js",
+    "typert.remote-client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "CHANGES.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.3 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.3 <0.3.0",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.2-rc.3 <0.3.0",
+    "zod": "^4.6.5"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

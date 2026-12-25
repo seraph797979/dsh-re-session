@@ -1,0 +1,6 @@
+# The Host half registers the `handoffWidget` Remote namespace; the Client
+# half draws the panel. One row is enough: the bundle patch inserts the plugin
+# under its package name in the profile's user layer.
+- insert:
+    - id: re-session
+      name: dsh-re-session
