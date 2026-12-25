@@ -1,4 +1,4 @@
-<img width="1668" height="1372" alt="image" src="https://github.com/user-attachments/assets/1d01e1aa-cc50-4f7d-8171-bcbc1ece5855" /># dsh-re-session（重铸 Session）
+# dsh-re-session（重铸 Session）
 
 > DeepSeek Harness 插件：把越跑越长的会话重新铸造成小体量继续工作。
 
