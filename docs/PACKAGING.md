@@ -1,7 +1,7 @@
-# dsh-re-session 打包/上传标准（草稿，尚未上传）
+# dsh-re-session 打包/上传标准
 
-> 目的：以后要发布到 npm / DSH 插件市场时按此执行；当前仅写标准，不执行上传。
-> 当前包名 `dsh-re-session`，版本 `1.1.0`，根许可 `Elastic-2.0`（ELv2）。
+> 目的：以后要发布到 npm / DSH 插件市场时按此执行；当前已发布 GitHub Release `v1.1.1`，尚未上传 npm / 插件市场。
+> 当前包名 `dsh-re-session`，版本 `1.1.1`，根许可 `Elastic-2.0`（ELv2）。
 
 ## 1. 发布前硬门槛
 

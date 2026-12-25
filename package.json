@@ -1,6 +1,6 @@
 {
   "name": "dsh-re-session",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Re-session: reforge long DSH sessions — extract compact handoffs, archive old rounds into engram, guard outbound token usage, and browse the engram store from a sidebar panel.",
   "type": "module",
   "license": "Elastic-2.0",

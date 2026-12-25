@@ -18,7 +18,21 @@
 
 所有失败都显式报错，不会静默降级、不会假装成功。
 
-> 当前状态（2026-12-23）：代码与自检脚本已完成，**下一步只剩本地安装后的手动测试**。
+## 页面导览 / Page Guide
+
+面板共 7 个页签，下面每页用中英文各介绍一次。 / The panel has seven tabs; each tab is described once in Chinese and once in English.
+
+| 页签 / Tab | 中文 | English |
+| --- | --- | --- |
+| **Handoff** | 选择源会话与保留的最近 N 轮，可选是否带入 engram 条目；按机械规则生成精简交接文档（统计、决策、文件、报错、待办、库条目计数），写入 `$DSH_HOME/handoffs/` 并在页面内预览、复制。不调用大模型，不保留原始对话全文。 | Pick a source session and how many recent turns to keep, optionally include engram entries, then generate a compact handoff document (counts, decisions, files, errors, todos, store entries). It is written to `$DSH_HOME/handoffs/` and can be previewed and copied in place. No LLM is called and raw conversation text is not retained. |
+| **设置 / Settings** | 配置出站 Token 守卫的 `soft` / `hard` / `fuse` 阈值，查看最近测量与告警，清除或触发待处理阻断；同时管理自动归档参数。超限时给出压缩历史或新开会话的出路，不改写出站报文。 | Configure outbound Token Guard thresholds (`soft` / `hard` / `fuse`), inspect recent measurements and alerts, clear or trigger pending blocks, and manage auto-archive parameters. When a limit is hit it offers real exits (compress history or start a new session) without rewriting the outbound request. |
+| **记忆库 / Memory** | 分页浏览 engram 条目，支持搜索、修改内容/类型/权重、删除与手动新增。直接读取 `$DSH_HOME/engram/*.db`。 | Browse engram entries page by page, search, edit content/kind/weight, delete, or add entries manually. Reads `$DSH_HOME/engram/*.db` directly. |
+| **建议 / Suggestions** | 展示可复制到 `AGENTS.md` 的工作实践，一键复制。只展示，绝不改写你的 `AGENTS.md`。 | Shows working practices you can copy into `AGENTS.md`, with one-click copy. Display only — it never edits your `AGENTS.md`. |
+| **规则注入 / Rule Injection** | 维护一组规则文本；勾选即注入系统提示词，勾选/取消立即生效，文本修改点「保存规则」生效；支持新增、删除、刷新，内置 4 条默认规则。 | Maintain a set of rule texts. Checking a rule injects it into the system prompt immediately; editing the text takes effect on “Save rules”. Supports add, delete, reload, and ships with four default rules. |
+| **空转守卫 / Loop Guard** | 默认关闭。启用后拦截纯思考超时或过长、重复工具调用、同一目标累计访问超限、每轮工具调用数与单轮时长超限；同一页签还管理步数保护（默认每轮 30 步，含最后纯文本总结步）。 | Off by default. When enabled, it stops thinking timeouts/overlong thinking, repeated identical tool calls, excessive access to one target, and per-turn tool-count or duration limits. The same tab manages Step Guard (default 30 steps per turn, including the final text-only summary step). |
+| **归档 / Archive** | 浏览、搜索、取回、删除工具输出归档；索引并搜索历史会话；查看归档库状态与自检（Doctor）；设置归档保留/容量参数与流程测试日志开关。 | Browse, search, retrieve, and delete tool-output archives; index and search historical sessions; view archive DB status and run Doctor self-checks; configure retention/size limits and the trace-log switch. |
+
+> 当前状态（2026-12-25）：已发布 GitHub Release `v1.1.1`。
 > 功能在主循环各接入点的位置见 [docs/FLOW.md](docs/FLOW.md)；打包/上传标准见 [docs/PACKAGING.md](docs/PACKAGING.md)；第三方声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
 ## 解决什么问题

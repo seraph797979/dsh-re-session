@@ -39,7 +39,7 @@ function harness(tokens) {
   const guard = installGuard(ctx, {
     enabled: true, soft: 150000, hard: 180000, fuse: 200000, monitorSubRequests: false,
   }, { enabled: false }, { finalSummary })
-  const session = { id: 's-token', snapshotEvents: () => [], append() { return { seq: 1 } } }
+  const session = { id: 's-token', snapshotEvents: () => [], surface: { nodes: [] }, append() { return { seq: 1 } } }
   const agent = { session }
   const preStep = () => handlers.get('agent/pre-step')[0]({
     agent, turn: 1, step: 1, signal: new AbortController().signal,
